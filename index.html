@@ -37,7 +37,7 @@
       
       
       <div class="col-auto col-md-3 col-lg-2 px-sm-2 px-0 sidebar">
-        <div class="d-flex flex-column align-items-start px-3">
+        <div class="list-group">
           <ul class="list-group w-100">
             <a href="index.html" class="list-group-item list-group-item-action">🏠 Home</a>
             <a href="details.html" class="list-group-item list-group-item-action">📋 Details</a>
@@ -59,17 +59,17 @@
               <h5>Design Homepage</h5>
               <p>Create a responsive homepage using HTML and CSS.</p>
               <p><strong>Duration:</strong> 2 days</p>
-              <button class="btn btn-primary" onclick="assignTask('task1')">Assign</button>
+              <button class="btn btn-primary" onclick="statusTask('task1')">status</button>
               <div id="task1" class="task-options">
-                <div class="form-check mt-2">
+                <!--<div class="form-check mt-2">
                   <input class="form-check-input" type="radio" name="task1-status" value="done">
                   <label class="form-check-label">Done</label>
                 </div>
                 <div class="form-check">
                   <input class="form-check-input" type="radio" name="task1-status" value="not-done">
                   <label class="form-check-label">Not Done</label>
-                </div>
-                <button class="btn btn-secondary btn-sm mt-2" onclick="reassignTask('task1')">Reassign</button>
+                </div>-->
+                <button class="btn btn-secondary btn-sm mt-2" onclick="openedTask('task1')">Opened</button>
               </div>
             </div>
           </div>
@@ -80,17 +80,17 @@
               <h5>Implement Sidebar</h5>
               <p>Develop a collapsible and styled sidebar with links.</p>
               <p><strong>Duration:</strong> 1 day</p>
-              <button class="btn btn-primary" onclick="assignTask('task2')">Assign</button>
+              <button class="btn btn-primary" onclick="statusTask('task2')">status</button>
               <div id="task2" class="task-options">
-                <div class="form-check mt-2">
+               <!-- <div class="form-check mt-2">
                   <input class="form-check-input" type="radio" name="task2-status" value="done">
                   <label class="form-check-label">Done</label>
                 </div>
                 <div class="form-check">
                   <input class="form-check-input" type="radio" name="task2-status" value="not-done">
                   <label class="form-check-label">Not Done</label>
-                </div>
-                <button class="btn btn-secondary btn-sm mt-2" onclick="reassignTask('task2')">Reassign</button>
+                </div>-->
+                <button class="btn btn-secondary btn-sm mt-2" onclick="notopenedTask('task2')">Not opened</button>
               </div>
             </div>
           </div>
@@ -101,17 +101,17 @@
               <h5>Create Task Form</h5>
               <p>Make a form with Bootstrap for adding task details.</p>
               <p><strong>Duration:</strong> 2 days</p>
-              <button class="btn btn-primary" onclick="assignTask('task3')">Assign</button>
+              <button class="btn btn-primary" onclick="statusTask('task3')">status</button>
               <div id="task3" class="task-options">
-                <div class="form-check mt-2">
+               <!-- <div class="form-check mt-2">
                   <input class="form-check-input" type="radio" name="task3-status" value="done">
                   <label class="form-check-label">Done</label>
                 </div>
                 <div class="form-check">
                   <input class="form-check-input" type="radio" name="task3-status" value="not-done">
                   <label class="form-check-label">Not Done</label>
-                </div>
-                <button class="btn btn-secondary btn-sm mt-2" onclick="reassignTask('task3')">Reassign</button>
+                </div>-->
+                <button class="btn btn-secondary btn-sm mt-2" onclick="notopenedTask('task3')">Not opened</button>
               </div>
             </div>
           </div>
@@ -122,17 +122,17 @@
               <h5>Setup Reports Page</h5>
               <p>Design a basic report view using Bootstrap cards.</p>
               <p><strong>Duration:</strong> 3 days</p>
-              <button class="btn btn-primary" onclick="assignTask('task4')">Assign</button>
+              <button class="btn btn-primary" onclick="statusTask('task4')">status</button>
               <div id="task4" class="task-options">
-                <div class="form-check mt-2">
+               <!-- <div class="form-check mt-2">
                   <input class="form-check-input" type="radio" name="task4-status" value="done">
                   <label class="form-check-label">Done</label>
                 </div>
                 <div class="form-check">
                   <input class="form-check-input" type="radio" name="task4-status" value="not-done">
                   <label class="form-check-label">Not Done</label>
-                </div>
-                <button class="btn btn-secondary btn-sm mt-2" onclick="reassignTask('task4')">Reassign</button>
+                </div>-->
+                <button class="btn btn-secondary btn-sm mt-2" onclick="openedTask('task4')">Opened</button>
               </div>
             </div>
           </div>
@@ -158,12 +158,16 @@
 
   
   <script>
-    function assignTask(taskId) {
+    function statusTask(taskId) {
       document.getElementById(taskId).classList.toggle("show");
     }
 
-    function reassignTask(taskId) {
-      alert("Task reassigned: " + taskId);
+    function openedTask(taskId) {
+      alert("Task registered: " + taskId);
+    }
+    function notopenedTask(taskId){
+      alert("Task notregistered: " + taskId);
+
     }
   </script>
 </body>

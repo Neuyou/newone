@@ -1,0 +1,108 @@
+:root {
+  --primary-color: #abb3f8;
+  --hover-color: #e5eaec;
+  --text-color: #333;
+  --navbar-bg: #9bcaf0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f8fd;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+.custom-navbar {
+  background-color: var(--navbar-bg);
+}
+.navbar {
+  background-color: #9bcaf0;
+  height: 70px;
+}
+.site-name {
+  font-size: 32px;
+  font-family: 'Dancing Script', cursive;
+  color: white;
+}
+.logo {
+  width: 50px;
+  border-radius: 50px;
+}
+
+
+.sidebar {
+  background-color: #fff;
+  min-height: 100vh; 
+  border-right: 1px solid #ccc;
+  padding-top: 20px;
+}
+
+.sidebar .list-group-item {
+  border: none;
+  padding: 15px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.sidebar .list-group-item:hover {
+  background-color:#e3f2fd;
+  font-weight: bold;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px 20px;
+}
+
+
+.custom-header,
+.custom-footer {
+  background-color: #9bcaf0;
+  color: #000;
+}
+.custom-footer {
+  text-align: center;
+  padding: 20px 0;
+}
+.custom-footer a {
+  color: #000;
+  text-decoration: none;
+}
+.custom-footer a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 992px) {
+  .sidebar {
+    min-height: auto;   
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+  }
+
+  .main-content {
+    padding: 20px 15px; 
+
+  .site-name {
+    font-size: 24px; 
+  }
+}
+
+@media (max-width: 576px) {
+  .logo {
+    width: 40px;
+  }
+  .site-name {
+    font-size: 20px;
+  }
+  .sidebar .list-group-item {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .main-content {
+    padding: 15px 10px;
+  }
+}

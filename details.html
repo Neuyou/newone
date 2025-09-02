@@ -5,99 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workwise</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
   <style>
+    :root {
+     --primary-color: #abb3f8;
+    --hover-color: #e5eaec;
+     --text-color: #333;
+     --navbar-bg: #9bcaf0;
+    }
     body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+     margin: 0;
+     font-family: 'Segoe UI', sans-serif;
+    background-color: #f5f8fd;
+    display: flex;
+     flex-direction: column;
+     min-height: 100vh;
     }
     .custom-navbar {
-      background-color: var(--navbar-bg);
+     background-color: var(--navbar-bg);
     }
-
+    .navbar {
+    background-color: #9bcaf0;
+     height: 70px;
+    }
     .site-name {
-      font-size: 28px;
-      font-family: 'Dancing Script', cursive;
-      color: white;
+    font-size: 32px;
+    font-family: 'Dancing Script', cursive;
+    color: white;
     }
-
     .logo {
-      width: 50px;
-      border-radius: 50%;
+     width: 50px;
+     border-radius: 50%;
     }
-
-    .page-body {
-      display: flex;
-      flex: 1;
-      flex-direction: row;
-    }
-
     .sidebar {
-      width: 240px;
-      background-color: #f7f6f6;
-      padding: 20px;
-      border-right: 1px solid #ccc;
-      flex-shrink: 0;
+     background-color: #fff;
+     min-height: 100vh;
+    border-right: 1px solid #ccc;
+    padding-top: 20px;
     }
-
+    .sidebar .list-group-item {
+     border: none;
+     padding: 15px;
+     font-weight: 500;
+     font-size: 16px;
+    }
+    .sidebar .list-group-item:hover {
+    background-color: #e3f2fd;
+    font-weight: bold;
+    }
     .main-content {
-      flex: 1;
-      padding: 40px 20px;
+    padding: 20px;
+     justify-content: center;
     }
-
-    .list-group-item-action {
-      font-size: 16px;
-      margin-bottom: 10px;
-      color: #333;
-      display: block;
-      text-decoration: none;
+    .card {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
     }
-
-    .list-group-item-action:hover {
-      background-color: #e3f2fd;
-      font-weight: bold;
-    }
-
-    .custom-header, .custom-footer {
-      background-color: #9bcaf0;
-      color: #000;
-    }
-
-    .custom-header h4 {
-      margin: 0;
-      padding: 15px 0;
-    }
-
     .custom-footer {
-      text-align: center;
-      padding: 20px 0;
+    background-color: #9bcaf0;
+    padding: 20px 0;
+    border-top: 1px solid #007bff;
+    margin-top: auto;
     }
-
     .custom-footer a {
-      color: #000;
-      text-decoration: none;
+    color: black;
+    text-decoration: none;
     }
-
     .custom-footer a:hover {
-      text-decoration: underline;
+    text-decoration: underline;
+    color: #dee9ff;
     }
-
-    @media (max-width: 768px) {
-      .page-body {
-        flex-direction: column;
-      }
-
-      .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid #ccc;
-      }
+    .task-options {
+     display: none;
+    margin-top: 10px;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+    }
+    .task-options.show {
+    display: block;
+    }
+    .card-header h2 {
+    font-size: 24px;
+    }
+    form .form-label {
+     font-weight: 600;
+    }
+    form .form-control {
+     border-radius: 8px;
+    min-height: 45px;
+    }
+    form textarea.form-control {
+    min-height: 120px;
+    }
+    form button[type="submit"] {
+     padding: 12px;
+     font-weight: bold;
+     font-size: 16px;
+    }
+    .task-detail-value {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+    }
+    .task-detail-desc {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 120px;
     }
   </style>
 </head>
 <body>
-
-  
   <header class="custom-header text-center">
      <nav class="navbar custom-navbar px-3">
     <div class="container-fluid d-flex justify-content-between align-items-center">
@@ -105,65 +129,115 @@
         <img src="assets/images/logo.jpg" alt="Logo" class="logo" />
         <h1 class="site-name mb-0">WorkWise</h1>
         </div>
+    </div>
+  </nav>
   </header>
 
-  
-  <div class="page-body">
+  <div class="container-fluid">
+    <div class="row flex-nowrap">
+      <div class="col-auto col-md-3 col-lg-2 px-sm-2 px-0 sidebar">
+        <div class="list-group">
+          <ul class="list-group w-100">
+            <a href="index.html" class="list-group-item list-group-item-action">🏠 Home</a>
+            <a href="details.html" class="list-group-item list-group-item-action">📋 Details</a>
+            <a href="add.html" class="list-group-item list-group-item-action">➕ Add Task</a>
+            <a href="pg.html" class="list-group-item list-group-item-action">📊 Progress</a>
+          </ul>
+        </div>
+      </div>
     
-    <aside class="sidebar">
-      <nav class="nav flex-column">
-        <a href="index.html" class="list-group-item-action">🏠 Home</a>
-        <a href="details.html" class="list-group-item-action">📋 Details</a>
-        <a href="add.html" class="list-group-item-action">➕ Add Task</a>
-        <a href="pg.html" class="list-group-item-action">📊 Progress</a>
-      </nav>
-    </aside>
-
-    
-    <main class="main-content">
-      <div class="container">
-        <h3 class="mb-4">Task Details</h3>
-        <form>
+      <main class="main-content col">
+        <div class="container">
+          <h3 class="mb-4">Task Details</h3>
+          
+          <!-- Static Task Details Display -->
           <div class="mb-3">
-            <label for="taskTitle" class="form-label">Task Title</label>
-            <input type="text" class="form-control" id="taskTitle" placeholder="Design sidebar layout">
+            <label class="form-label">Task Title</label>
+            <div class="task-detail-value" id="displayTaskTitle">Design sidebar layout</div>
           </div>
 
           <div class="mb-3">
-            <label for="taskDesc" class="form-label">Description</label>
-            <textarea class="form-control" id="taskDesc" rows="3" placeholder="Refine layout for modular sidebar and dropdown menu"></textarea>
+            <label class="form-label">Description</label>
+            <div class="task-detail-desc" id="displayTaskDesc">Refine layout for modular sidebar and dropdown menu to improve user navigation experience</div>
           </div>
 
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label for="assignedTo" class="form-label">Assigned To</label>
-              <input type="text" class="form-control" id="assignedTo" placeholder="Raymond Telsie">
+              <label class="form-label">Assigned To</label>
+              <div class="task-detail-value" id="displayAssignedTo">Raymond Telsie</div>
             </div>
 
             <div class="col-md-6 mb-3">
-              <label for="status" class="form-label">Status</label>
-              <select class="form-select" id="status">
-                <option value="notStarted">Not Started</option>
-                <option value="inProgress">In Progress</option>
-                <option value="completed">Completed</option>
-              </select>
+              <label class="form-label">Status</label>
+              <div class="task-detail-value" id="displayStatus">In Progress</div>
             </div>
           </div>
 
           <div class="mb-3">
-            <label for="dueDate" class="form-label">Due Date</label>
-            <input type="date" class="form-control" id="dueDate">
+            <label class="form-label">Due Date</label>
+            <div class="task-detail-value" id="displayDueDate">2025-09-15</div>
           </div>
 
-          <button type="submit" class="btn btn-primary">
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editTaskModal">
             <i class="bi bi-pencil-square me-2"></i>Edit Task
           </button>
-        </form>
-      </div>
-    </main>
+        </div>
+      </main>
+    </div>
   </div>
 
-  
+  <!-- Edit Task Modal -->
+  <div class="modal fade" id="editTaskModal" tabindex="-1" aria-labelledby="editTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editTaskModalLabel">Edit Task</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editTaskForm">
+            <div class="mb-3">
+              <label for="modalTaskTitle" class="form-label">Task Title</label>
+              <input type="text" class="form-control" id="modalTaskTitle" value="Design sidebar layout">
+            </div>
+
+            <div class="mb-3">
+              <label for="modalTaskDesc" class="form-label">Description</label>
+              <textarea class="form-control" id="modalTaskDesc" rows="3">Refine layout for modular sidebar and dropdown menu to improve user navigation experience</textarea>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="modalAssignedTo" class="form-label">Assigned To</label>
+                <input type="text" class="form-control" id="modalAssignedTo" value="Raymond Telsie">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="modalStatus" class="form-label">Status</label>
+                <select class="form-select" id="modalStatus">
+                  <option value="Not Started">Not Started</option>
+                  <option value="In Progress" selected>In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="modalDueDate" class="form-label">Due Date</label>
+              <input type="date" class="form-control" id="modalDueDate" value="2025-09-15">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveTask()">
+            <i class="bi bi-check-circle me-2"></i>Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="custom-footer">
     <div class="container">
       <p>&copy; 2025 WorkWise. All rights reserved.</p>
@@ -174,8 +248,30 @@
     </div>
   </footer>
 
-  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <script>
+    function saveTask() {
+      // Get values from modal form
+      const title = document.getElementById('modalTaskTitle').value;
+      const desc = document.getElementById('modalTaskDesc').value;
+      const assignedTo = document.getElementById('modalAssignedTo').value;
+      const status = document.getElementById('modalStatus').value;
+      const dueDate = document.getElementById('modalDueDate').value;
+      
+      // Update the display values
+      document.getElementById('displayTaskTitle').textContent = title;
+      document.getElementById('displayTaskDesc').textContent = desc;
+      document.getElementById('displayAssignedTo').textContent = assignedTo;
+      document.getElementById('displayStatus').textContent = status;
+      document.getElementById('displayDueDate').textContent = dueDate;
+      
+      // Close the modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('editTaskModal'));
+      modal.hide();
+      
+      // Optional: Show success message
+      alert('Task updated successfully!');
+    }
+  </script>
 </body>
 </html>
